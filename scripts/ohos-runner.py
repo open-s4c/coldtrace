@@ -94,6 +94,7 @@ def build_hyperfine(ohos_sdk: str):
     
     if not hyperfine_dir.exists():
         subprocess.run(["git", "clone", "https://github.com/sharkdp/hyperfine.git", str(hyperfine_dir)], check=True)
+        subprocess.run(["git", "checkout", "f12f3d9f86f3643b3b7deace5e160b1f0f44d2b7"], cwd=hyperfine_dir, check=True)
         
     ohos_linker = f"{ohos_sdk}/llvm/bin/aarch64-unknown-linux-ohos-clang"
     cargo_env = os.environ.copy()
